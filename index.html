@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太阳系探索器 - 小学教学版</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 标题栏 -->
+        <header class="header">
+            <h1>🌟 太阳系探索器</h1>
+            <div class="header-buttons">
+                <button id="tutorial-btn" class="btn-icon" title="开始教程">🎓</button>
+                <button id="help-btn" class="btn-icon" title="帮助">❓</button>
+                <button id="settings-btn" class="btn-icon" title="设置">⚙️</button>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 3D渲染容器 -->
+            <div id="three-container" class="three-container">
+                <canvas id="three-canvas"></canvas>
+                
+                <!-- 加载提示 -->
+                <div id="loading" class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>正在加载太阳系...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- 控制面板 -->
+        <aside class="control-panel">
+                <div class="panel-section">
+                    <h3>⏯️ 播放控制</h3>
+                    <div class="control-group">
+                        <button id="play-pause-btn" class="btn-primary">▶️ 播放</button>
+                        <button id="reset-btn" class="btn-secondary">🔄 重置</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>⚡ 时间速度</h3>
+                    <div class="control-group">
+                        <input type="range" id="time-speed" min="0" max="10" value="1" step="0.1">
+                        <span id="speed-display">1x</span>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>👁️ 视角切换</h3>
+                    <div class="control-group">
+                        <button id="free-camera" class="btn-toggle active">自由视角</button>
+                        <button id="follow-camera" class="btn-toggle">跟随模式</button>
+                        <button id="orbit-camera" class="btn-toggle">环绕模式</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>🔍 显示选项</h3>
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="show-orbits" checked>
+                            显示轨道
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="show-labels" checked>
+                            显示名称
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="realistic-scale">
+                            真实比例
+                        </label>
+                    </div>
+                </div>
+        </aside>
+
+        <!-- 信息展示区 -->
+        <section class="info-panel">
+            <div id="planet-info" class="planet-info">
+                <h2>🌟 点击行星了解更多信息</h2>
+                <p>用鼠标点击任意行星，查看它的详细信息！</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Three.js 库 - 使用更稳定的CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- 备用OrbitControls -->
+    <script src="js/lib/OrbitControls.js"></script>
+    
+    <!-- 项目脚本 -->
+    <script src="js/data/planets.js"></script>
+    <script src="js/core/TextureManager.js"></script>
+    <script src="js/core/ParticleSystem.js"></script>
+    <script src="js/core/AudioSystem.js"></script>
+    <script src="js/core/LabelSystem.js"></script>
+    <script src="js/core/PerformanceMonitor.js"></script>
+    <script src="js/core/MobileAdapter.js"></script>
+    <script src="js/core/SettingsPanel.js"></script>
+    <script src="js/core/BrowserCompatibility.js"></script>
+    <script src="js/core/Tutorial.js"></script>
+    <script src="js/core/SolarSystem.js"></script>
+    <script src="js/core/Planet.js"></script>
+    <script src="js/core/Controls.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
